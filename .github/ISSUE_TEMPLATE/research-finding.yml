@@ -1,0 +1,87 @@
+name: Research finding
+description: Share a checked finding with versions, method, and the evidence behind it.
+title: "Finding: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Issues and pull requests are welcome, including AI-assisted research. Separate what you measured from what you hypothesize, and cite the files, addresses, and versions a reader would need to check the claim.
+
+        Read [the findings](https://github.com/nefarius/GameInput-Fault-RE/blob/master/docs/gameinput-service-fault.md) and the [version matrix](https://github.com/nefarius/GameInput-Fault-RE/blob/master/docs/version-matrix.md) before treating one result as general. Behavior on one driver build does not establish the same behavior on other Windows versions.
+
+        A symptom report belongs on the Diagnostic report form, together with a collector package from the [collection guide](https://github.com/nefarius/GameInput-Fault-RE/blob/master/docs/collecting-diagnostics.md).
+
+  - type: textarea
+    id: claim
+    attributes:
+      label: Claim summary
+      description: State the claim in a few sentences.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: evidence-type
+    attributes:
+      label: Evidence type
+      description: Select every kind that applies. In the write-up, keep measured results separate from hypotheses.
+      multiple: true
+      options:
+        - Static analysis
+        - Runtime measurement
+        - Operator report
+        - Hypothesis
+        - Synthetic test
+    validations:
+      required: true
+
+  - type: textarea
+    id: binaries
+    attributes:
+      label: Exact binaries, versions, and hashes
+      description: Name the OS build and the binaries you inspected. Include file versions and SHA-256 hashes when you have them. Record a loaded module from the machine that loaded it, rather than guessing from an installed package name.
+      placeholder: Windows build, binary names, versions, and SHA-256 if known
+    validations:
+      required: true
+
+  - type: textarea
+    id: method
+    attributes:
+      label: Method and tools
+      description: How you reached the claim, including tool names and versions.
+    validations:
+      required: true
+
+  - type: textarea
+    id: collector-bundle
+    attributes:
+      label: Collector bundle, or why there is none
+      description: Link the issue or package, give the ZIP SHA-256, or explain why this finding has no collector bundle.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: ai-assistance
+    attributes:
+      label: Was AI assistance used?
+      options:
+        - "No"
+        - "Yes"
+        - Partially or unsure
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: independent-check
+    attributes:
+      label: Independent check
+      description: AI-assisted output needs the same independent check as any other contribution.
+      options:
+        - label: I checked any AI-assisted output independently against the binaries, captures, or documents it cites, or no AI assistance was used.
+          required: true
+
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: Optional. Cite files, addresses, and versions. Mark unknowns as unknown.

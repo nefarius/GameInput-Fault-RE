@@ -39,7 +39,7 @@ Keep the local staging directory until the report has been checked. Open `summar
 
 ETL is binary and can contain identifying data even if the JSON looks harmless. Ask a maintainer for a private sharing method if you cannot review it or if public disclosure is inappropriate. Do not post a trace containing sensitive activity publicly. Do not delete or edit identifying fields and retain the old checksum manifest: produce a new reviewed package and document what changed.
 
-Attach the reviewed ZIP to the issue when size limits allow, or provide it privately as agreed. Include this information in the issue text:
+Attach the reviewed ZIP to the issue when size limits allow, or provide it privately as agreed. The **Diagnostic report** issue form asks for these same fields. Include this information in the issue text. Use the same list when you report on Discord:
 
 ```text
 Windows version/build:

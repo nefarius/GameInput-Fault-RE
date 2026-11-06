@@ -1,0 +1,142 @@
+name: Diagnostic report
+description: Report stuttering, high CPU, or a controller problem with collector diagnostics.
+title: "Diagnostic: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting this. Please follow the [collection guide](https://github.com/nefarius/GameInput-Fault-RE/blob/master/docs/collecting-diagnostics.md) before you submit. A useful report is the collector package plus what you actually observed. It is fine if you are unsure whether GameInput is the cause.
+
+        Profiler screenshots and exported stack reports are welcome as extra material. They do not replace the collector package.
+
+        The ETL and ZIP can contain device identifiers, Bluetooth addresses, and your user name in file paths, even when the JSON looks harmless. Review the package before attaching it. If you cannot review it, or a public post would be inappropriate, ask on [Discord](https://discord.nefarius.at/) about private sharing. Unknown answers are fine.
+
+  - type: checkboxes
+    id: preparation
+    attributes:
+      label: Collection and privacy
+      description: Check both. If you could not run the collector, say so in the sharing question and explain why under collector errors.
+      options:
+        - label: I collected with `tools/collector/Collect-Diagnostics.cmd` without workarounds applied, or I could not run the collector and I explain why below.
+          required: true
+        - label: I reviewed the package for privacy before sharing, or I am not attaching an unreviewed package.
+          required: true
+
+  - type: dropdown
+    id: sharing
+    attributes:
+      label: How are diagnostics provided?
+      description: Choose the option that matches what you are actually sending.
+      options:
+        - Attached reviewed ZIP
+        - Shared privately with a maintainer
+        - Could not run the collector (explain below)
+    validations:
+      required: true
+
+  - type: input
+    id: windows-version
+    attributes:
+      label: Windows version/build
+      description: For example, Windows 10 22H2, build 19045.6456.
+      placeholder: Windows 11 24H2, build 26100.xxxx
+    validations:
+      required: true
+
+  - type: input
+    id: controller-model
+    attributes:
+      label: Controller model
+      description: A model name is enough. Do not enter a serial number.
+      placeholder: Xbox Wireless Controller
+    validations:
+      required: true
+
+  - type: input
+    id: firmware
+    attributes:
+      label: Firmware, if known
+      description: Optional. Leave this blank if you do not know it.
+
+  - type: input
+    id: connection
+    attributes:
+      label: Connection and driver/mode
+      description: USB, Bluetooth, or a wireless receiver, plus the driver or mode if you know it.
+      placeholder: USB, inbox xinputhid
+    validations:
+      required: true
+
+  - type: input
+    id: application
+    attributes:
+      label: Game or test application and version
+      placeholder: Desktop, no game running
+    validations:
+      required: true
+
+  - type: textarea
+    id: symptom
+    attributes:
+      label: Exact symptom and reproduction steps
+      description: What you see, and the steps that lead to it.
+    validations:
+      required: true
+
+  - type: input
+    id: time-to-fault
+    attributes:
+      label: Time until the fault starts
+      description: Optional. Unknown is fine.
+      placeholder: About 2 minutes, or unknown
+
+  - type: textarea
+    id: vibration
+    attributes:
+      label: Vibration enabled, requested, and observed
+      description: Optional. Say whether vibration was enabled, whether something requested it, and whether you felt it.
+      placeholder: Enabled, not requested, not felt
+
+  - type: textarea
+    id: service-state
+    attributes:
+      label: GameInput service and workaround state
+      description: Optional. Leave the original settings in place for this capture. Name any service you normally disable, without changing it for the recording.
+      placeholder: GameInput services left at their usual setting
+
+  - type: textarea
+    id: phases
+    attributes:
+      label: Phases performed or skipped
+      description: Optional. For example, symptom only, or baseline, idle, input, and rumble.
+      placeholder: symptom only; rumble skipped
+
+  - type: textarea
+    id: symptom-during-capture
+    attributes:
+      label: Did the symptom occur during this capture? At what time?
+      description: Say whether the problem was actually visible during the recorded seconds, and when.
+      placeholder: Yes, within the first few seconds
+    validations:
+      required: true
+
+  - type: textarea
+    id: collector-errors
+    attributes:
+      label: Collector errors or omitted providers
+      description: Optional. If you could not run the collector, explain why here.
+      placeholder: None, or the error text
+
+  - type: input
+    id: zip-sha256
+    attributes:
+      label: ZIP SHA-256
+      description: Optional. The collector prints this after the ZIP is saved. Include it when you attach a package or share one privately.
+      placeholder: 64 hexadecimal characters
+
+  - type: textarea
+    id: additional
+    attributes:
+      label: Additional material
+      description: Optional. Third-party profiler output, screenshots, or other notes. This adds context. It does not replace the collector package.

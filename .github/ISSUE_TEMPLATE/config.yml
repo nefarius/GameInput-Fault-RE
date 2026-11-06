@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Discord
+    url: https://discord.nefarius.at/
+    about: Ask a question, get help reviewing a ZIP, or arrange private sharing.
+  - name: Collection guide
+    url: https://github.com/nefarius/GameInput-Fault-RE/blob/master/docs/collecting-diagnostics.md
+    about: How to collect a diagnostic report before opening an issue.
